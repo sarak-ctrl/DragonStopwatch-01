@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Dragon Pixel Timer",
+  "version": "1.0",
+  "description": "A cute dragon timer that floats on any webpage!",
+  "permissions": ["notifications", "tabs", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["timer.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["timer-character.png", "icon48.png", "ArcadeClassic.TTF"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: 'ArcadeClassic', Consolas, monospace;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      margin: 0;
+    }
+    
+    h2 {
+      text-align: center;
+      color: #ff6b9d;
+      text-shadow: 2px 2px 0px #fff;
+      margin-top: 0;
+    }
+    
+    .timer-setup {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      border: 3px solid #ff6b9d;
+      box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+    }
+    
+    .info {
+      text-align: center;
+      color: #ff6b9d;
+      font-size: 14px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      color: #ff6b9d;
+      font-weight: bold;
+    }
+    
+    input {
+      width: calc(100% - 20px);
+      padding: 8px;
+      border: 2px solid #ff6b9d;
+      border-radius: 5px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+    }
+    
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #ff6b9d;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-family: 'ArcadeClassic', Consolas, monospace;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+      transition: all 0.1s;
+    }
+    
+    button:hover {
+      background: #ff8ab3;
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+    }
+    
+    button:active {
+      transform: translateY(0px);
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+    }
+    
+    .controls {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+    }
+    
+    .controls button {
+      flex: 1;
+      padding: 8px;
+      font-size: 14px;
+    }
+    
+    #hideBtn {
+      background: #ffa07a;
+    }
+    
+    #hideBtn:hover {
+      background: #ffb899;
+    }
+    
+    #showBtn {
+      background: #90ee90;
+    }
+    
+    #showBtn:hover {
+      background: #a8f5a8;
+    }
+  </style>
+</head>
+<body>
+  <h2> Dragon Stopwatch </h2>
+  
+  <div class="timer-setup">
+    <div class="info">Click Start to begin counting</div>
+    
+    <button id="startBtn"> Start Stopwatch</button>
+    <button id="restartBtn"> Restart</button>
+    
+    <div class="controls">
+      <button id="hideBtn"> Hide</button>
+      <button id="showBtn"> Show</button>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
