@@ -108,7 +108,6 @@ function updateDisplayFromState(state) {
 
   if (playBtn) playBtn.style.display = state.running ? 'none' : 'inline-block';
   if (pauseBtn) {
-    // Hide the pause button when paused so only the dedicated resume button is visible
     pauseBtn.style.display = (state.running && !state.paused) ? 'inline-block' : 'none';
     pauseBtn.innerHTML = 'PAUSE';
   }
@@ -126,7 +125,6 @@ function ensureTimerInterval() {
 }
 
 function startStopwatch() {
-  // Set centralized state (called by messages or popup)
   chrome.storage.local.set({
     running: true,
     startTime: Date.now(),
@@ -161,7 +159,6 @@ function resetTimer() {
 }
 
 function resumeTimer() {
-  // Resume from paused time without resetting the displayed time
   chrome.storage.local.get(['running','paused','pauseTime','offset'], (state) => {
     if (!state.running) return;
     if (state.paused) {
@@ -195,7 +192,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 });
 
-// React to centralized state changes
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   const relevantKeys = ['running','startTime','paused','pauseTime','offset'];
@@ -220,9 +216,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   }
 });
 
-// On load: initialize or pick up existing state
 chrome.storage.local.get(['running','startTime','paused','pauseTime','offset'], (state) => {
-  // If running is undefined, auto-start to preserve previous behavior
   if (typeof state.running === 'undefined') {
     chrome.storage.local.set({ running: true, startTime: Date.now(), paused: false, pauseTime: null, offset: 0 });
   } else {
@@ -238,5 +232,4 @@ if (Notification.permission === 'default') {
   Notification.requestPermission();
 }
 
-// Ensure interval when timer is started externally
 ensureTimerInterval();
