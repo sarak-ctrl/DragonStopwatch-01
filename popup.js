@@ -1,5 +1,4 @@
 document.getElementById('startBtn').addEventListener('click', () => {
-  // Centralize the stopwatch state so all tabs read the same time
   chrome.storage.local.set({
     running: true,
     startTime: Date.now(),
@@ -9,7 +8,6 @@ document.getElementById('startBtn').addEventListener('click', () => {
   });
 });
 
-// Restart (reset to zero and start) across all tabs
 const restartBtn = document.getElementById('restartBtn');
 if (restartBtn) {
   restartBtn.addEventListener('click', () => {
